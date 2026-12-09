@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BollyFlix 2026 — Download Bollywood, Hollywood Hindi Dubbed & South Movies</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #111215;
+      color: #e4e6eb;
+      padding-bottom: 80px;
+    }
+
+    a {
+      color: #4da3ff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: #181a1f;
+      border-bottom: 1px solid #282b33;
+      padding: 14px 0;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      font-size: 24px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      text-decoration: none !important;
+    }
+
+    .brand-logo span {
+      color: #e50914;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      max-width: 560px;
+      justify-content: flex-end;
+    }
+
+    .search-bar {
+      display: flex;
+      flex: 1;
+      max-width: 440px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      background-color: #22252c;
+      border: 1px solid #323640;
+      border-right: none;
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 6px 0 0 6px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-bar input:focus {
+      border-color: #e50914;
+    }
+
+    .btn-red {
+      background-color: #e50914;
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 0 6px 6px 0;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-red:hover {
+      background-color: #c40812;
+    }
+
+    .btn-browse {
+      background-color: #252830;
+      color: #ffffff;
+      border: 1px solid #363a45;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-browse:hover {
+      background-color: #30343e;
+    }
+
+    /* Category Pills */
+    .category-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .cat-pill {
+      background-color: #23262e;
+      color: #d0d3da;
+      border: 1px solid #323640;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cat-pill:hover,
+    .cat-pill.active {
+      background-color: #e50914;
+      color: #ffffff;
+      border-color: #e50914;
+    }
+
+    /* Notice Bar */
+    .notice-bar {
+      background-color: #181a1f;
+      border: 1px solid #2a2d36;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+    }
+
+    .badge-notice {
+      background-color: #e50914;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Intro Box */
+    .intro-box {
+      background-color: #181a1f;
+      border: 1px solid #2a2d36;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+
+    .intro-box h1 {
+      font-size: 18px;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .intro-box h2 {
+      font-size: 15px;
+      color: #f0f2f5;
+      margin-bottom: 10px;
+    }
+
+    .intro-box p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #aeb3be;
+      margin-bottom: 10px;
+    }
+
+    .intro-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Trending Section */
+    .movies-section {
+      margin-top: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .red-bar {
+      width: 4px;
+      height: 22px;
+      background-color: #e50914;
+      border-radius: 2px;
+    }
+
+    .section-header h3 {
+      font-size: 19px;
+      color: #ffffff;
+    }
+
+    /* Movie Grid */
+    .movie-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .movie-card {
+      background-color: #181a1f;
+      border: 1px solid #282b33;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .movie-card:hover {
+      transform: translateY(-4px);
+      border-color: #e50914;
+    }
+
+    .poster-wrap {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      background-color: #22252c;
+      overflow: hidden;
+    }
+
+    .poster-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge-cat {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background-color: #e50914;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .badge-year {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background-color: rgba(0, 0, 0, 0.75);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 4px;
+    }
+
+    .poster-date {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px 10px 8px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+      font-size: 11.5px;
+      color: #d0d3da;
+    }
+
+    .movie-title {
+      padding: 10px 12px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #f0f2f5;
+      line-height: 1.4;
+    }
+
+    .movie-title a {
+      color: #f0f2f5;
+      text-decoration: none;
+    }
+
+    .movie-title a:hover {
+      color: #e50914;
+    }
+
+    /* Floating Telegram Banner */
+    .telegram-banner {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 780px;
+      background: linear-gradient(90deg, #1d74b8, #2793db);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      z-index: 999;
+    }
+
+    .tg-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tg-icon {
+      background-color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .tg-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tg-text strong {
+      font-size: 14px;
+    }
+
+    .tg-text span {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .tg-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-tg {
+      background-color: #ffffff;
+      color: #1d74b8;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 16px;
+      border-radius: 20px;
+      text-decoration: none !important;
+    }
+
+    .tg-close {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 40px;
+      padding: 20px 0;
+      border-top: 1px solid #282b33;
+      text-align: center;
+      font-size: 13px;
+      color: #8c919e;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .movie-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .header-actions {
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-top">
+      <a href="https://bollyflix3.asia/" class="brand-logo">BOLLY <span>FLIX</span></a>
+
+      <div class="header-actions">
+        <form class="search-bar" id="search-form">
+          <input type="text" id="search-input" placeholder="Search movies & series...">
+          <button type="submit" class="btn-red">Search</button>
+        </form>
+        <button class="btn-browse" id="browse-toggle">☰ Browse</button>
+      </div>
+    </div>
+
+    <!-- Category Pills -->
+    <nav class="container category-nav" id="category-nav">
+      <button class="cat-pill active" data-category="all">Home</button>
+      <button class="cat-pill" data-category="Bollywood">Bollywood</button>
+      <button class="cat-pill" data-category="South Dubbed">South Dubbed</button>
+      <button class="cat-pill" data-category="Web Series">Web Series</button>
+      <button class="cat-pill" data-category="Punjabi">Punjabi</button>
+      <button class="cat-pill" data-category="Marathi">Marathi</button>
+      <button class="cat-pill" data-category="Gujarati">Gujarati</button>
+      <button class="cat-pill" data-category="TV Shows">TV Shows</button>
+    </nav>
+  </header>
+
+  <!-- Notice Bar -->
+  <div class="container">
+    <div class="notice-bar">
+      <span class="badge-notice">NOTICE</span>
+      <p>
+        <a href="https://bollyflix3.asia/">BollyFlix.com</a> has officially moved to 
+        <a href="https://bollyflix3.asia/">bollyflix3.asia</a>. This is the new domain for BollyFlix. Bookmark it!
+      </p>
+    </div>
+
+    <!-- SEO Intro Box -->
+    <section class="intro-box">
+      <h1>BollyFlix 2026 — Download Bollywood, Hollywood Hindi Dubbed & South Movies in 480p, 720p, 1080p HD</h1>
+      <h2>BollyFlix 2026: Download Bollywood, Hollywood Hindi Dubbed & South Movies in 480p, 720p, 1080p HD</h2>
+      <p>
+        Finding a working link for new releases shouldn't take all evening. Whether you visited 
+        <strong>bollyflix.com</strong>, searched the old <strong>bollyflix meme</strong> domain, or typed 
+        <strong>bollyflex</strong> on your phone, you are in the right place. We keep new Bollywood films, 
+        Hollywood Hindi dubbed titles, South Indian hits, and Hindi web series ready in 300MB, 480p, 720p, 
+        1080p, HEVC, and 4K.
+      </p>
+      <p>
+        Each <strong>bollyflix movie</strong> page displays the language, release year, genre, print tag, 
+        and file size upfront so you pick the exact file you want in seconds. Visitors searching 
+        <strong>bollyflix movies</strong>, or typing quick spellings like <strong>bollyfix</strong>, 
+        <strong>bolyflix</strong>, and <strong>bolly flix</strong>, get the same fast servers and clean 
+        mobile layout. Bookmark <strong>bollyflix</strong> now for daily uploads.
+      </p>
+    </section>
+
+    <!-- Trending Now Section -->
+    <section class="movies-section">
+      <div class="section-header">
+        <span class="red-bar"></span>
+        <h3>Trending Now</h3>
+      </div>
+
+      <div class="movie-grid" id="movie-grid">
+        <!-- Cards rendered via script -->
+      </div>
+    </section>
+  </div>
+
+  <!-- Floating Telegram Banner -->
+  <div class="telegram-banner" id="telegram-banner">
+    <div class="tg-left">
+      <div class="tg-icon">📢</div>
+      <div class="tg-text">
+        <strong>Join BollyFlix on Telegram</strong>
+        <span>New movies daily · working links · new domain alerts</span>
+      </div>
+    </div>
+    <div class="tg-right">
+      <a href="https://bollyflix3.asia/" class="btn-tg">Join</a>
+      <button class="tg-close" id="close-tg" aria-label="Close banner">✕</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 <a href="https://bollyflix3.asia/">BollyFlix3.asia</a> — All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const moviesData = [
+      {
+        title: "Free Scene (2026) Tamil South Dubbed 480p | 720p | 1080p",
+        category: "South Dubbed",
+        year: "2026",
+        date: "16 Nov 2026",
+        poster: "https://placehold.co/300x450/242830/ffffff?text=SCENE+(2026)",
+        url: "https://bollyflix3.asia/"
+      },
+      {
+        title: "Free Ramayana: Rise of a Legend (2026) Bollywood 720p | 1080p",
+        category: "Bollywood",
+        year: "2026",
+        date: "16 Nov 2026",
+        poster: "https://placehold.co/300x450/2d1f18/f5c26b?text=RAMAYANA+(2026)",
+        url: "https://bollyflix3.asia/"
+      },
+      {
+        title: "Free O M: Operation Mole (2026) Hindi Dubbed 480p | 720p | 1080p",
+        category: "South Dubbed",
+        year: "2026",
+        date: "16 Nov 2026",
+        poster: "https://placehold.co/300x450/1f2226/d4d4d4?text=O+M+(2026)",
+        url: "https://bollyflix3.asia/"
+      },
+      {
+        title: "Free Drishyam: The Conclusion (2026) Bollywood Full Movie HD",
+        category: "Bollywood",
+        year: "2026",
+        date: "16 Nov 2026",
+        poster: "https://placehold.co/300x450/1a2430/e89c48?text=DRISHYAM+(2026)",
+        url: "https://bollyflix3.asia/"
+      },
+      {
+        title: "Free Eetha (2026) Bollywood Hindi 480p | 720p | 1080p HD",
+        category: "Bollywood",
+        year: "2026",
+        date: "26 Dec 2026",
+        poster: "https://placehold.co/300x450/2b1e14/f2b84b?text=EETHA+(2026)",
+        url: "https://bollyflix3.asia/"
+      },
+      {
+        title: "Free Jatt Di Pasand (2026) Punjabi Full Movie 720p | 1080p",
+        category: "Punjabi",
+        year: "2026",
+        date: "14 Nov 2026",
+        poster: "https://placehold.co/300x450/1e2923/8ce0a8?text=PUNJABI+HIT+(2026)",
+        url: "https://bollyflix3.asia/"
+      },
+      {
+        title: "Free Garba Nights (2026) Gujarati Movie 480p | 720p | 1080p",
+        category: "Gujarati",
+        year: "2026",
+        date: "12 Nov 2026",
+        poster: "https://placehold.co/300x450/2a1c2e/e39ff6?text=GUJARATI+FILM+(2026)",
+        url: "https://bollyflix3.asia/"
+      },
+      {
+        title: "Free Mumbai Chronicles S02 (2026) Hindi Web Series Complete",
+        category: "Web Series",
+        year: "2026",
+        date: "10 Nov 2026",
+        poster: "https://placehold.co/300x450/261a1a/ff7b7b?text=WEB+SERIES+(2026)",
+        url: "https://bollyflix3.asia/"
+      }
+    ];
+
+    const movieGrid = document.getElementById("movie-grid");
+    const categoryButtons = document.querySelectorAll(".cat-pill");
+    const searchForm = document.getElementById("search-form");
+    const searchInput = document.getElementById("search-input");
+    const closeTgBtn = document.getElementById("close-tg");
+    const telegramBanner = document.getElementById("telegram-banner");
+
+    function renderMovies(list) {
+      movieGrid.innerHTML = "";
+
+      if (list.length === 0) {
+        movieGrid.innerHTML = `<p style="grid-column: 1 / -1; color: #9aa0ac;">No titles matched your filter.</p>`;
+        return;
+      }
+
+      list.forEach((movie) => {
+        const card = document.createElement("article");
+        card.className = "movie-card";
+        card.innerHTML = `
+          <a href="${movie.url}" class="poster-wrap">
+            <span class="badge-cat">${movie.category}</span>
+            <span class="badge-year">${movie.year}</span>
+            <img src="${movie.poster}" alt="${movie.title}" loading="lazy">
+            <span class="poster-date">${movie.date}</span>
+          </a>
+          <div class="movie-title">
+            <a href="${movie.url}">${movie.title}</a>
+          </div>
+        `;
+        movieGrid.appendChild(card);
+      });
+    }
+
+    // Category Filtering
+    categoryButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        categoryButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const selected = btn.dataset.category;
+        if (selected === "all") {
+          renderMovies(moviesData);
+        } else {
+          const filtered = moviesData.filter((m) => m.category === selected);
+          renderMovies(filtered);
+        }
+      });
+    });
+
+    // Search Filtering
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = moviesData.filter(
+        (m) =>
+          m.title.toLowerCase().includes(query) ||
+          m.category.toLowerCase().includes(query)
+      );
+      renderMovies(filtered);
+    });
+
+    // Close Floating Telegram Banner
+    closeTgBtn.addEventListener("click", () => {
+      telegramBanner.style.display = "none";
+    });
+
+    // Initial Render
+    renderMovies(moviesData);
+  </script>
+</body>
+</html>
